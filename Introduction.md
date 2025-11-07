@@ -1,4 +1,4 @@
-```Welcome to the Jeopardy Game```
+**Welcome to the Jeopardy Game**
 
 # **Team**
 Our team is composed of :
