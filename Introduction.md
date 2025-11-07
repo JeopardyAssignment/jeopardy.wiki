@@ -1,4 +1,4 @@
-_** ##  WELCOME TO THE JEOPARDY GAME!**_
+_ WELCOME TO THE JEOPARDY GAME!_
 
 
 # **Team**
