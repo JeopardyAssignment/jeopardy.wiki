@@ -1,5 +1,3 @@
-# Implementation
-
 ## Overview
 The Multi-Player Jeopardy Game is implemented in Java 11 using Maven as the build tool. The application follows Object-Oriented Design principles and incorporates multiple design patterns to ensure maintainability, extensibility, and testability.
 
