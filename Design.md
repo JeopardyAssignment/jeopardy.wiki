@@ -1,8 +1,8 @@
-# Design Patterns
+**# Design Patterns**
 Patterns Used: Command, Observer, Builder, Strategy
 
 
-## Strategy
+_## Strategy_
 ### Usage
 This is a behavioral design pattern was used to give options for loading questions. There are 2 places where it is used
 The first one occurs using QuestionService as its context, there is a central QuestionLoader interface, as well as 3 concrete classes: CSVQuestionLoader, JSONQuestionLoader, XMLQuestionLoader.
@@ -12,28 +12,28 @@ This pattern allows you to define a family of behaviors, put each of them in a s
 
 
 
-## Command
+_## Command_
 ### Usage
 This is a behavioral design pattern that was used to handle command management. There is a central Command interface, with 3 concrete classes: SelectQuestionCommand, SelectCategoryCommand, AnswerQuestionCommand. The controller, in this case is the game engine.
 ### Justification
 This pattern encapsulates a request as an object, decoupling the sender from the receiver, it allows requests to be queued, logged, parameterized, or undone/redone. The ability to do these things proved to be useful for saving game states and report generation.
 
-## Observer
+_## Observer_
 ### Usage
 This is also a behavioral pattern that establishes a one-to-many dependency between objects. In the context of the jeopardy application, there are set Subscriber and Publisher interfaces. The publisher interface is implemented by the Player and GameEngine. The subscriber has an aggregate relationship with all its publishers and is implemented by ReportGenerator.
 
 ### Justification
 The observer pattern is used such that when a subject changes state, all observers/subscribers are notified. At this level, this is ideal to monitor and and keep track of all activity where the the majority of it takes place, in the game engine. The ability to broadcast the GameEngine activity without tight coupling makes it easier to develop the GameEngine, as well as any component that is a publisher, by itself.
 
-## Builder Pattern
+_## Builder Pattern_
 ### Usage
 This is a creational design pattern that provides a step by step approach to constructing complex objects. The builder pattern was used to build activity logs. It uses a ActivityLogBuilder Class to build ActivityLogs, which uses the ActivityType Enumeration. The ActivityLogBuilder has a composition relationship to the GameEngine as the game engine is comprised of Activities.
 
 ### Justification
 This allows for a controlled and readable creation of ActivityLog Objects and allows for optional fields without multiple constructors.
 
-# SOLID Principles
-## Single Responsibility Principle
+**# SOLID Principles**
+_## Single Responsibility Principle_
 ### Description
 A class should have one and only one reason to change: A change in responsibility.
 ### How was it implemented?
@@ -46,7 +46,7 @@ The dedicated report formatting classes are: PDFReportFormat, DOCXReportFormat, 
 There are game functionality separations such as: GameState, GameEngine, GameSettings. The activity logging is also separate from game play such that ActivityLogBuilder and the Activity classes exist outside and are logged though observers.
 
 
-## Open/Close Principle
+_## Open/Close Principle_
 ### Description
 Classes should be open for extension but closed for modification.
 ### Pattern implementation
@@ -54,4 +54,4 @@ The strategy pattern and command pattern as stated above also very clearly use t
 Report Generator Allow for the implementation of new report formats without changing an other report class files
 Command also allows the implementation of new commands without changing any other command file classes.
 Observer is used so the GameEngine can allow for new subscribers without modifying existing game logic.
-QuestionLoader follows the same strategy pattern which allows for implementation of new 
+QuestionLoader follows the same strategy pattern which allows for implementation of new strategies for loading questions that don't affect other classes.
