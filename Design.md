@@ -33,3 +33,8 @@ This is a creational design pattern that provides a step by step approach to con
 This allows for a controlled and readable creation of ActivityLog Objects and allows for optional fields without multiple constructors.
 
 # SOLID Principles
+## Single Responsibility Principle
+### Description
+A class should have one and only one reason to change: A change in responsibility.
+### How was it implemented?
+All classes perform a singular responsibility. There are commands for each command
