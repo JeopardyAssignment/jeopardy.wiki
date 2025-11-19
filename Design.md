@@ -37,4 +37,6 @@ This allows for a controlled and readable creation of ActivityLog Objects and al
 ### Description
 A class should have one and only one reason to change: A change in responsibility.
 ### How was it implemented?
-All classes perform a singular responsibility. There are commands for each command
+All classes perform a singular responsibility. There are command classes for each commands, Report Formatting, Game functionality aspects are separated and activity logging is separate from gameplay. 
+#### Separation
+The command functions are: SelectQuestionCommand, SelectCategoryCommand, AnswerQuestionCommand.
