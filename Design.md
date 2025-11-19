@@ -54,7 +54,18 @@ There are game functionality separations such as: GameState, GameEngine, GameSet
 Classes should be open for extension but closed for modification.
 ### Pattern implementation
 The strategy pattern and command pattern as stated above also very clearly use the open close principle.
+
 Report Generator Allow for the implementation of new report formats without changing an other report class files
+
 Command also allows the implementation of new commands without changing any other command file classes.
+
 Observer is used so the GameEngine can allow for new subscribers without modifying existing game logic.
+
 QuestionLoader follows the same strategy pattern which allows for implementation of new strategies for loading questions that don't affect other classes.
+## 
+
+## _Liskov's Substitution Principle_
+
+
+
+
