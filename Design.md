@@ -1,4 +1,4 @@
-**# Design Patterns**
+# **Design Patterns**
 Patterns Used: Command, Observer, Builder, Strategy
 
 
