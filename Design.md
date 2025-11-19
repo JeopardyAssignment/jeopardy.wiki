@@ -85,8 +85,12 @@ Clients should not depend on interfaces they do not use.
 ### Implementation
 There are many focused interfaces that are used throughout the project. These include:
    1) Command Interface which only has the function declaration of execute()
+
    2)Subscriber has only update(ActivityLog) function declaration
+
    3)Publisher has only subsribe/Unsubscribe/notify function declarations
+
    4)ReportFormat had only generate(ActivityLog)
+
 Separate Loaders also exists for the QuestionLoader interface, which only has the load(String filename):Question function declaration. These have concrete CSV/XML/JSON file loader classes which implements it.
 
