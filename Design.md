@@ -27,7 +27,9 @@ The observer pattern is used such that when a subject changes state, all observe
 
 ## Builder Pattern
 ### Usage
-This is a creational design pattern that provides a step by step approach to constructing complex objects. This 
+This is a creational design pattern that provides a step by step approach to constructing complex objects. The builder pattern was used to build activity logs. It uses a ActivityLogBuilder Class to build ActivityLogs, which uses the ActivityType Enumeration. The ActivityLogBuilder has a composition relationship to the GameEngine as the game engine is comprised of Activities.
 
+### Justification
+This allows for a controlled and readable creation of ActivityLog Objects and allows for optional fields without multiple constructors.
 
 # SOLID Principles
