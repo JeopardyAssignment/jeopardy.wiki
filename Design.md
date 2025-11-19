@@ -68,6 +68,16 @@ QuestionLoader follows the same strategy pattern which allows for implementation
 ### Description
 Objects of a superclass/interface should be replaceable with objects of its subclasses.
 
+### How is it implemented?
+ReportFormat Implementation - ReportGenerator can use any report format because all formats conform to the ReportFormat interface
+
+Command Interface - Player can Execute any command implementation without checking its type
+
+Subscriber Implementations - GameEngine can notify any subscriber. Those include a player, the ReportGenerator Class, or future UI implementions.
+
+QuestionLoader - Subclasses all behave consistently and can be substituted freely.
+
+
 
 
 
