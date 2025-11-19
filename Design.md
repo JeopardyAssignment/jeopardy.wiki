@@ -39,4 +39,19 @@ A class should have one and only one reason to change: A change in responsibilit
 ### How was it implemented?
 All classes perform a singular responsibility. There are command classes for each commands, Report Formatting, Game functionality aspects are separated and activity logging is separate from gameplay. 
 #### Separation
-The command functions are: SelectQuestionCommand, SelectCategoryCommand, AnswerQuestionCommand.
+The command functions are: SelectQuestionCommand, SelectCategoryCommand, AnswerQuestionCommand. Those are the 3 commands available to the game.
+
+The dedicated report formatting classes are: PDFReportFormat, DOCXReportFormat, TXTReportFormat and CSVReportFormat.
+
+There are game functionality separations such as: GameState, GameEngine, GameSettings. The activity logging is also separate from game play such that ActivityLogBuilder and the Activity classes exist outside and are logged though observers.
+
+
+## Open/Close Principle
+### Description
+Classes should be open for extension but closed for modification.
+### Pattern implementation
+The strategy pattern and command pattern as stated above also very clearly use the open close principle.
+Report Generator Allow for the implementation of new report formats without changing an other report class files
+Command also allows the implementation of new commands without changing any other command file classes.
+Observer is used so the GameEngine can allow for new subscribers without modifying existing game logic.
+QuestionLoader follows the same strategy pattern which allows for implementation of new 
