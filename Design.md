@@ -2,7 +2,7 @@
 Patterns Used: Command, Observer, Builder, Strategy
 
 
-_## Strategy_
+## _Strategy_
 ### Usage
 This is a behavioral design pattern was used to give options for loading questions. There are 2 places where it is used
 The first one occurs using QuestionService as its context, there is a central QuestionLoader interface, as well as 3 concrete classes: CSVQuestionLoader, JSONQuestionLoader, XMLQuestionLoader.
