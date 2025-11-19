@@ -9,7 +9,7 @@ The first one occurs using QuestionService as its context, there is a central Qu
 The Second occurs when the context is ReportGenerator, there is a central ReportFormat Interface,  and 4 Concrete classes: PDFReportFormat, TXTReportFormat, CSVReportFormat, DOCXReportFormat
 ### Justification
 This pattern allows you to define a family of behaviors, put each of them in a separate class, and make them interchangeable at runtime. This is important for the cases where you need behavior change without code.
-##
+## 
 
 
 ## _Command_
