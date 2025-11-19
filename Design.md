@@ -9,7 +9,7 @@ The first one occurs using QuestionService as its context, there is a central Qu
 The Second occurs when the context is ReportGenerator, there is a central ReportFormat Interface,  and 4 Concrete classes: PDFReportFormat, TXTReportFormat, CSVReportFormat, DOCXReportFormat
 ### Justification
 This pattern allows you to define a family of behaviors, put each of them in a separate class, and make them interchangeable at runtime. This is important for the cases where you need behavior change without code.
-
+##
 
 
 ## _Command_
@@ -17,6 +17,7 @@ This pattern allows you to define a family of behaviors, put each of them in a s
 This is a behavioral design pattern that was used to handle command management. There is a central Command interface, with 3 concrete classes: SelectQuestionCommand, SelectCategoryCommand, AnswerQuestionCommand. The controller, in this case is the game engine.
 ### Justification
 This pattern encapsulates a request as an object, decoupling the sender from the receiver, it allows requests to be queued, logged, parameterized, or undone/redone. The ability to do these things proved to be useful for saving game states and report generation.
+##
 
 ## _Observer_
 ### Usage
@@ -24,6 +25,7 @@ This is also a behavioral pattern that establishes a one-to-many dependency betw
 
 ### Justification
 The observer pattern is used such that when a subject changes state, all observers/subscribers are notified. At this level, this is ideal to monitor and and keep track of all activity where the the majority of it takes place, in the game engine. The ability to broadcast the GameEngine activity without tight coupling makes it easier to develop the GameEngine, as well as any component that is a publisher, by itself.
+##
 
 ## _Builder Pattern_
 ### Usage
@@ -31,6 +33,7 @@ This is a creational design pattern that provides a step by step approach to con
 
 ### Justification
 This allows for a controlled and readable creation of ActivityLog Objects and allows for optional fields without multiple constructors.
+##
 
 # **SOLID Principles**
 ## _Single Responsibility Principle_
@@ -44,7 +47,7 @@ The command functions are: SelectQuestionCommand, SelectCategoryCommand, AnswerQ
 The dedicated report formatting classes are: PDFReportFormat, DOCXReportFormat, TXTReportFormat and CSVReportFormat.
 
 There are game functionality separations such as: GameState, GameEngine, GameSettings. The activity logging is also separate from game play such that ActivityLogBuilder and the Activity classes exist outside and are logged though observers.
-
+##
 
 ## _Open/Close Principle_
 ### Description
