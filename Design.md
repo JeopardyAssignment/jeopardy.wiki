@@ -94,8 +94,10 @@ Separate Loaders also exists for the QuestionLoader interface, which only has th
 
 ## _Dependency Inversion Principle_
 ### Description
->>>>>
+Depend on abstractions, not concrete implementations.
 ### How was it implemented?
+Implemented using the same patterns mentioned before, those being Command, Observer, Strategy. All of these patterns use abstractions as dependencies instead of concrete implementations. This can be seen in use of the following interfaces: ReportFormat, Subscriber and Publisher Interfaces, Command Interface and the QuestionLoader Interface.
 
+## 
 
-
+Much thought was given to implementation of all patterns and solid principles. 
