@@ -5,8 +5,8 @@ Patterns Used: Command, Observer, Builder, Strategy
 ## _Strategy_
 ### Usage
 This is a behavioral design pattern was used to give options for loading questions. There are 2 places where it is used
-The first one occurs using QuestionService as its context, there is a central QuestionLoader interface, as well as 3 concrete classes: CSVQuestionLoader, JSONQuestionLoader, XMLQuestionLoader.
-The Second occurs when the context is ReportGenerator, there is a central ReportFormat Interface,  and 4 Concrete classes: PDFReportFormat, TXTReportFormat, CSVReportFormat, DOCXReportFormat
+The first one occurs using `QuestionService` as its context, there is a central `QuestionLoader` interface, as well as 3 concrete classes: `CSVQuestionLoader`, `JSONQuestionLoader`, `XMLQuestionLoader`.
+The Second occurs when the context is `ReportGenerator`, there is a central ReportFormat Interface,  and 4 Concrete classes: `PDFReportFormat`, `TXTReportFormat`, `CSVReportFormat`, `DOCXReportFormat`
 ### Justification
 This pattern allows you to define a family of behaviors, put each of them in a separate class, and make them interchangeable at runtime. This is important for the cases where you need behavior change without code.
 ## 
@@ -14,7 +14,7 @@ This pattern allows you to define a family of behaviors, put each of them in a s
 
 ## _Command_
 ### Usage
-This is a behavioral design pattern that was used to handle command management. There is a central Command interface, with 3 concrete classes: SelectQuestionCommand, SelectCategoryCommand, AnswerQuestionCommand. The controller, in this case is the game engine.
+This is a behavioral design pattern that was used to handle command management. There is a central `Command` interface, with 3 concrete classes: `SelectQuestionCommand`, `SelectCategoryCommand`, `AnswerQuestionCommand`. The controller, in this case is the game engine.
 ### Justification
 This pattern encapsulates a request as an object, decoupling the sender from the receiver, it allows requests to be queued, logged, parameterized, or undone/redone. The ability to do these things proved to be useful for saving game states and report generation.
 ##
