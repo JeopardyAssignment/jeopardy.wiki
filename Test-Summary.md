@@ -72,27 +72,11 @@ cd .\assignment
 mvn clean test
 ```
 
-Run a single test class (JUnit 4):
+Run a single test class:
 
 ```powershell
 mvn -Dtest=com.jeopardy.question.QuestionTest test
 ```
 
-Run a single test method (JUnit 4):
-
-```powershell
-mvn -Dtest=com.jeopardy.question.QuestionTest#loadersAndServiceIntegration test
-```
-
-
-**Suggested next steps / improvements**
-
-- Split large integration tests into smaller unit tests for faster, clearer failures.
-- Add test fixtures to `src/test/resources/` and load them via the classpath for hermetic tests.
-- Use a robust CSV parser (OpenCSV) to handle quoted fields and commas in text.
-- Prefer loader methods that throw parsing exceptions rather than swallowing them; assert exception paths in tests.
-- For tests that generate files, write to a temporary directory with `Files.createTempDirectory()` and assert file output there, then delete the temp directory.
-
-If you want, I can run the test suite and fix any failures that appear. 
 
 
