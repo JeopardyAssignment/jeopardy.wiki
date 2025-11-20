@@ -1,4 +1,3 @@
-# **Test Files Summary**
 
 The project's automated test suite is composed of unit, integration, and functional tests for the Jeopardy application. The tests validate command execution, player interactions, question loading from multiple file formats, activity logging, and multi-format report generation. All tests execute successfully in the provided environment, with expected behaviour confirmed through assertions on state changes, object construction, score handling, and file output.
 
