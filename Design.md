@@ -21,15 +21,15 @@ This pattern encapsulates a request as an object, decoupling the sender from the
 
 ## _Observer_
 ### Usage
-This is also a behavioral pattern that establishes a one-to-many dependency between objects. In the context of the jeopardy application, there are set Subscriber and Publisher interfaces. The publisher interface is implemented by the Player and GameEngine. The subscriber has an aggregate relationship with all its publishers and is implemented by ReportGenerator.
+This is also a behavioral pattern that establishes a one-to-many dependency between objects. In the context of the jeopardy application, there are set `Subscriber` and `Publisher` interfaces. The publisher interface is implemented by the `Player` and `GameEngine`. The subscriber has an aggregate relationship with all its publishers and is implemented by `ReportGenerator`.
 
 ### Justification
-The observer pattern is used such that when a subject changes state, all observers/subscribers are notified. At this level, this is ideal to monitor and and keep track of all activity where the the majority of it takes place, in the game engine. The ability to broadcast the GameEngine activity without tight coupling makes it easier to develop the GameEngine, as well as any component that is a publisher, by itself.
+The observer pattern is used such that when a subject changes state, all observers/subscribers are notified. At this level, this is ideal to monitor and and keep track of all activity where the the majority of it takes place, in the game engine. The ability to broadcast the `GameEngine` activity without tight coupling makes it easier to develop the `GameEngine`, as well as any component that is a publisher, by itself.
 ##
 
 ## _Builder Pattern_
 ### Usage
-This is a creational design pattern that provides a step by step approach to constructing complex objects. The builder pattern was used to build activity logs. It uses a ActivityLogBuilder Class to build ActivityLogs, which uses the ActivityType Enumeration. The ActivityLogBuilder has a composition relationship to the GameEngine as the game engine is comprised of Activities.
+This is a creational design pattern that provides a step by step approach to constructing complex objects. The builder pattern was used to build activity logs. It uses a `ActivityLogBuilder` Class to build `ActivityLogs`, which uses the `ActivityType` Enumeration. The `ActivityLogBuilder` has a composition relationship to the `GameEngine` as the game engine is comprised of Activities.
 
 ### Justification
 This allows for a controlled and readable creation of ActivityLog Objects and allows for optional fields without multiple constructors.
@@ -42,11 +42,11 @@ A class should have one and only one reason to change: A change in responsibilit
 ### How was it implemented?
 All classes perform a singular responsibility. There are command classes for each commands, Report Formatting, Game functionality aspects are separated and activity logging is separate from gameplay. 
 #### Separation
-The command functions are: SelectQuestionCommand, SelectCategoryCommand, AnswerQuestionCommand. Those are the 3 commands available to the game.
+The command functions are: `SelectQuestionCommand`, `SelectCategoryCommand`, `AnswerQuestionCommand`. Those are the 3 commands available to the game.
 
-The dedicated report formatting classes are: PDFReportFormat, DOCXReportFormat, TXTReportFormat and CSVReportFormat.
+The dedicated report formatting classes are: `PDFReportFormat`, `DOCXReportFormat`, `TXTReportFormat` and `CSVReportFormat`.
 
-There are game functionality separations such as: GameState, GameEngine, GameSettings. The activity logging is also separate from game play such that ActivityLogBuilder and the Activity classes exist outside and are logged though observers.
+There are game functionality separations such as: `GameState`, `GameEngine`, `GameSettings`. The activity logging is also separate from game play such that `ActivityLogBuilder` and the Activity classes exist outside and are logged though observers.
 ##
 
 ## _Open/Close Principle_
@@ -61,7 +61,7 @@ Command also allows the implementation of new commands without changing any othe
 
 Observer is used so the GameEngine can allow for new subscribers without modifying existing game logic.
 
-QuestionLoader follows the same strategy pattern which allows for implementation of new strategies for loading questions that don't affect other classes.
+`QuestionLoader` follows the same strategy pattern which allows for implementation of new strategies for loading questions that don't affect other classes.
 ## 
 
 ## _Liskov's Substitution Principle_ 
@@ -69,13 +69,13 @@ QuestionLoader follows the same strategy pattern which allows for implementation
 Objects of a superclass/interface should be replaceable with objects of its subclasses.
 
 ### How is it implemented?
-ReportFormat Implementation - ReportGenerator can use any report format because all formats conform to the ReportFormat interface
+`ReportFormat` Implementation - `ReportGenerator` can use any report format because all formats conform to the `ReportFormat` interface
 
-Command Interface - Player can Execute any command implementation without checking its type
+`Command` Interface - Player can Execute any command implementation without checking its type
 
-Subscriber Implementations - GameEngine can notify any subscriber. Those include a player, the ReportGenerator Class, or future UI implementions.
+Subscriber Implementations - `GameEngine` can notify any subscriber. Those include a player, the `ReportGenerator` Class, or future UI implementions.
 
-QuestionLoader - Subclasses all behave consistently and can be substituted freely.
+`QuestionLoader` - Subclasses all behave consistently and can be substituted freely.
 ## 
 
 ## _Interface Segregation Principle_
@@ -84,19 +84,19 @@ Clients should not depend on interfaces they do not use.
 
 ### Implementation
 There are many focused interfaces that are used throughout the project. These include:
-   1) Command Interface which only has the function declaration of execute()
-   2) Subscriber has only update(ActivityLog) function declaration
+   1) `Command` Interface which only has the function declaration of `execute()`
+   2) Subscriber has only `update(ActivityLog)` function declaration
    3) Publisher has only subsribe/Unsubscribe/notify function declarations
-   4) ReportFormat had only generate(ActivityLog)
+   4) `ReportFormat` had only `generate(ActivityLog)`
 
-Separate Loaders also exists for the QuestionLoader interface, which only has the load(String filename):Question function declaration. These have concrete CSV/XML/JSON file loader classes which implements it.
+Separate Loaders also exists for the `QuestionLoader` interface, which only has the `load(String filename):Question` function declaration. These have concrete CSV/XML/JSON file loader classes which implements it.
 ## 
 
 ## _Dependency Inversion Principle_
 ### Description
 Depend on abstractions, not concrete implementations.
 ### How was it implemented?
-Implemented using the same patterns mentioned before, those being Command, Observer, Strategy. All of these patterns use abstractions as dependencies instead of concrete implementations. This can be seen in use of the following interfaces: ReportFormat, Subscriber and Publisher Interfaces, Command Interface and the QuestionLoader Interface.
+Implemented using the same patterns mentioned before, those being Command, Observer, Strategy. All of these patterns use abstractions as dependencies instead of concrete implementations. This can be seen in use of the following interfaces: `ReportFormat`, `Subscriber` and `Publisher` Interfaces, `Command` Interface and the `QuestionLoader` Interface.
 
 ## 
 
