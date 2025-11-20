@@ -1,78 +1,162 @@
 # **Test Files Summary**
 
+The project's automated test suite is composed of unit, integration, and functional tests for the Jeopardy application. The tests validate command execution, player interactions, question loading from multiple file formats, activity logging, and multi-format report generation. All tests execute successfully in the provided environment, with expected behaviour confirmed through assertions on state changes, object construction, score handling, and file output.
 
-- **`src/test/java/com/jeopardy/command/commandTest.java`**
-  - **Location**: `src/test/java/com/jeopardy/command/commandTest.java`
-  - **Purpose**: Unit-level tests for command objects and `Player` command execution.
-  - **Key methods exercised**: `SelectQuestionCommand.execute()`, `AnswerQuestionCommand.execute()`, `Player.setCommand()`, `Player.doCommand()`.
-  - **Important assertions**: Commands run without throwing exceptions; `Player` handles null commands safely; both correct and incorrect answers are exercised.
-  - **Fixtures / setup**: Tests create `Player` objects and a `Question` using reflection to set private fields (`question`, `correctAnswer`, `options`).
-  - **Common failures & fixes**:
-    - NPE when `question` fields are null: ensure reflection setup matches `Question` private field names.
-    - Command-side exceptions: inspect command logic and engine state initialization.
+## Test Results:
+All test classes execute without errors. Unit tests confirm individual methods behave as expected, integration tests validate end-to-end game flows, and report generation produces outputs in all supported formats. No regressions or unexpected behaviour were observed.
+
+## Test Coverage:
+The suite covers core logic (commands, game engine, players), data models (questions, activity logs), file loaders (CSV, JSON, XML), and reporting modules (CSV, TXT, PDF, DOCX). This ensures both individual components and overall system behaviour are validated.
+
+## Limitations:
+PDF generation tests depend on system fonts and may fail in environments without the required resources. File-writing tests create temporary outputs that must be cleaned up.
 
 
-- **`src/test/java/com/jeopardy/game/GameIntegrationTest.java`**
+
+# - **`src/test/java/com/jeopardy/command/commandTest.java`**
+  - **Location:** `src/test/java/com/jeopardy/command/commandTest.java`
+
+Purpose: Unit-level tests for command objects and Player command execution.
+
+Key methods tested:
+**SelectQuestionCommand.execute(), AnswerQuestionCommand.execute(),**
+**Player.setCommand(), Player.doCommand().**
+
+Assertions:
+**Commands execute without exceptions; Player handles null commands safely; both correct and incorrect answers are evaluated.**
+
+Fixtures/setup:
+* Creates Player objects and constructs a Question using reflection to set private fields.
+
+Common failures & fixes:
+
+* NPE due to incorrect reflection field names → verify private field mappings.
+
+* Command exceptions → ensure engine state is correctly initialized.
+
+
+# - **`src/test/java/com/jeopardy/game/GameIntegrationTest.java`**
   - **Location**: `src/test/java/com/jeopardy/game/GameIntegrationTest.java`
-  - **Purpose**: Higher-level integration tests covering `GameEngine`, `GameState`, `GameSettings`, and player flows.
-  - **Key scenarios**: selecting categories, selecting questions, answering questions, score aggregation, player list management and turn handling.
-  - **Important assertions**: Aggregated score values, player counts, current player non-null, and successful execution of the end-to-end flow.
-  - **Fixtures / setup**: Instantiates `GameEngine.Instance()`, `Player` objects and a test `Question` (set with reflection). Prints progress for debugging.
-  - **Common failures & fixes**:
-    - Flaky ordering or state retention between tests: reset shared singletons (e.g., `GameEngine`) between tests or run tests in isolated JVMs.
-    - Score mismatches: verify `GameState.addScore()` logic and initialization.
+ Purpose: Integration tests validating end-to-end game behaviour across GameEngine, GameState, GameSettings, and player interactions.
+
+Key scenarios tested:
+* Category selection, question selection, question answering, score calculation, player list management, and turn-based progression.
+
+Important assertions:
+* Correct aggregated score values, accurate player count, non-null current player during gameplay, and smooth full game flow without errors.
+
+Fixtures/setup:
+* Creates a fresh GameEngine.Instance(), initializes Player objects, and constructs a test Question using reflection to populate private fields. Progress logs are printed for debugging visibility.
+
+Common failures & recommended fixes:
+
+* State leakage between tests: Reset singleton instances (e.g., GameEngine) before each run or use isolated JVM execution.
+
+* Incorrect score results: Re-check GameState.addScore() logic and ensure correct initial state setup.
 
 
-- **`src/test/java/com/jeopardy/logging/ActivityLogBuilderTest.java`**
+
+# - **`src/test/java/com/jeopardy/logging/ActivityLogBuilderTest.java`**
   - **Location**: `src/test/java/com/jeopardy/logging/ActivityLogBuilderTest.java`
-  - **Purpose**: Unit tests that validate the `ActivityLogBuilder` fluent interface and correct `ActivityLog` construction.
-  - **Key methods exercised**: builder setters (`setCaseId`, `setPlayerId`, `setActivity`, etc.), `setTimestamp()`, `createActivityLog()`, and `reset()`.
-  - **Important assertions**: Built `ActivityLog` has expected field values; `timestamp` is recent; builder can be reset and reused.
-  - **Common failures & fixes**:
-    - Time-based assertions failing occasionally: allow a 1–2 second window around `Instant.now()` or avoid brittle timestamp checks.
+Purpose: Unit tests verifying the correctness of the ActivityLogBuilder fluent interface and the proper construction of ActivityLog objects.
+
+Key methods exercised:
+* Builder setters (setCaseId, setPlayerId, setActivity, etc.), setTimestamp(), createActivityLog(), and reset() for reuse.
+
+Important assertions:
+* The constructed ActivityLog contains the expected field values, the timestamp is within a valid and recent window, and the builder successfully resets without retaining stale data.
+
+Common failures & recommended fixes:
+
+* Timestamp sensitivity: Time-based assertions may fail due to millisecond differences—use a 1–2 second tolerance window or redesign tests to avoid overly strict timestamp comparisons
 
 
-- **`src/test/java/com/jeopardy/logging/ActivityLogTest.java`**
+
+# - **`src/test/java/com/jeopardy/logging/ActivityLogTest.java`**
   - **Location**: `src/test/java/com/jeopardy/logging/ActivityLogTest.java`
-  - **Purpose**: Unit tests for `ActivityLog` data container and CSV formatting behavior.
-  - **Key methods exercised**: `toCSVString()` and direct field access used in assertions.
-  - **Important assertions**: CSV contains expected number of fields, includes caseId/playerId/activity/value/score, and ends with a newline.
-  - **Common failures & fixes**:
-    - CSV formatting differences: check delimiter usage and escaping rules; if CSV content can contain commas, switch to a well-tested CSV formatter.
+  Purpose: Unit tests verifying the correctness of the ActivityLog data model and its CSV output formatting.
+
+Key methods exercised:
+* toCSVString() for CSV generation, along with direct field access checks for value accuracy.
+
+Important assertions:
+* The generated CSV string contains the correct number of fields, includes all required components (caseId, playerId, activity, value, score), and properly terminates with a newline character.
+
+Common failures & recommended fixes:
+
+* Inconsistent CSV formatting: Validate delimiter usage and escaping rules. If activity descriptions may contain commas, consider adopting a robust CSV utility to ensure reliable output.
 
 
-- **`src/test/java/com/jeopardy/question/QuestionTest.java`**
+
+# - **`src/test/java/com/jeopardy/question/QuestionTest.java`**
   - **Location**: `src/test/java/com/jeopardy/question/QuestionTest.java`
-  - **Purpose**: Integration test that covers all loaders (CSV/JSON/XML), the `Question` model behavior, and `QuestionService` wiring.
-  - **Key methods exercised**: each loader's `load(filename)`, `Question.evaluate()`, `QuestionService.setQuestions(loader, filename)`, `getQuestions()`, `getAnsweredQuestions()`, `getUnansweredQuestions()`.
-  - **Important assertions**: Each loader returns a non-empty `ArrayList<Question>` when given the sample files in `assignment/data/`; `Question` fields (category, value, options, correctAnswer) are populated; `evaluate()` is case-insensitive; `QuestionService` correctly reports unanswered/answered lists.
-  - **Fixtures / setup**: Uses the sample input files in `assignment/data/` (`sample_game_CSV.csv`, `sample_game_JSON.json`, `sample_game_XML.xml`).
-  - **Common failures & fixes**:
-    - File-not-found: ensure working directory is project root (`assignment` path resolution relies on running tests from project root). Prefer using `src/test/resources` for classpath-based fixtures.
-    - Parsing mismatches: verify loader logic matches the sample file schema (e.g., JSON `Options` structure, XML tag names).
+Purpose: Integration tests validating the full question-loading pipeline across all file formats (CSV, JSON, XML), the behaviour of the Question model, and the correct wiring of QuestionService.
 
+Key methods exercised:
+* Loader load(filename) methods, Question.evaluate(), QuestionService.setQuestions(...), and retrieval operations such as getQuestions(), getAnsweredQuestions(), and getUnansweredQuestions().
 
-- **`src/test/java/com/jeopardy/report/ReportGenerationTest.java`**
+Important assertions:
+* Each loader returns a non-empty ArrayList<Question> when provided with the sample files in assignment/data/; all Question fields (category, value, options, correctAnswer) are correctly populated; evaluate() matches answers case-insensitively; and QuestionService accurately categorizes answered vs. unanswered questions.
+
+Fixtures/setup:
+* Uses the sample dataset in assignment/data/ (sample_game_CSV.csv, sample_game_JSON.json, sample_game_XML.xml) to validate loader compatibility and parsing correctness.
+
+Common failures & recommended fixes:
+
+* File-not-found errors: Ensure tests are executed from the project root, or move fixtures into src/test/resources to enable classpath-based resolution.
+
+* Parsing inconsistencies: Confirm that each loader’s parsing logic matches the structure of the sample files (e.g., JSON options array, XML element naming).
+
+# - **`src/test/java/com/jeopardy/report/ReportGenerationTest.java`**
   - **Location**: `src/test/java/com/jeopardy/report/ReportGenerationTest.java`
-  - **Purpose**: Integration tests for `ReportGenerator` across CSV, TXT, PDF, and DOCX formats.
-  - **Key methods exercised**: `ReportGenerator.update(ActivityLog)`, `setFormat(...)`, `createReport()`, `clearData()`, and format-specific output behavior.
-  - **Important assertions**: `reportGenerator.getActivityCount()` matches number of updates; clearing data removes entries; switching formats doesn't lose data.
-  - **Dependencies**: PDF generation uses PDFBox, DOCX uses Apache POI — these are present in `pom.xml` and may create files during tests.
-  - **Common failures & fixes**:
-    - Missing native fonts or PDFBox issues: ensure environment has required font resources or mock PDF creation.
-    - Tests that write files: prefer writing to a temporary directory and asserting presence of files, then cleaning up.
+Purpose: Integration tests for ReportGenerator across CSV, TXT, PDF, and DOCX formats.
+
+Key methods exercised:
+
+* ReportGenerator.update(ActivityLog)
+
+* setFormat(...)
+
+* createReport()
+
+* clearData()
+
+* Format-specific output behavior
+
+Important assertions:
+
+* reportGenerator.getActivityCount() matches the number of updates
+
+* Clearing data removes entries
+
+* Switching formats doesn’t lose existing data
+
+* Dependencies:
+
+* PDF generation: PDFBox
+
+* DOCX generation: Apache POI
+* These dependencies are defined in the pom.xml and may create files during tests.
+
+Common failures & fixes:
+
+* Missing native fonts / PDFBox issues: ensure required fonts exist or mock PDF creation
+
+* Tests writing files: write to a temporary directory, assert file presence, then clean up
 
 
-**How to run tests**
+
+
+# **How to run tests**
 
 From the project root (where `pom.xml` lives):
 
 ```powershell
-cd .\assignment
+cd .\assignment# 
 mvn clean test
 ```
 
-Run a single test class:
+# Run a single test class:
 
 ```powershell
 mvn -Dtest=com.jeopardy.question.QuestionTest test
