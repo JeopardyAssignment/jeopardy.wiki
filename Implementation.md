@@ -263,7 +263,7 @@ mvn test -Dtest=ReportGenerationTest
 
 #### Run Application
 ```bash
-java -cp target/classes com.jeopardy.Client
+mvn compile exec:java
 ```
 
 ### Maven Commands Reference
