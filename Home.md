@@ -8,15 +8,13 @@
    - [Technical Implementation](#technical-implementation)
 
 ## **Team**
-Our team is composed of:
+All members are students of Computing and Information Technology (DCIT) at the University of the West Indies, St. Augustine.
 
 | Name | Student ID |
 |------|------------|
 | Adara Ali-khan | 816039129 |
 | Terrence Murray | 816038951 |
 | Jaden Sooklal | 816039343 |
-
-All members are students of Computing and Information Technology (DCIT) at the University of the West Indies, St. Augustine.
 
 ---
 
