@@ -265,7 +265,10 @@ mvn test -Dtest=ReportGenerationTest
 ```bash
 mvn compile exec:java
 ```
-
+OR for ubuntu OS
+```bash
+java -cp target\classes com.jeopardy.Client
+```
 ### Maven Commands Reference
 
 | Command | Purpose |
